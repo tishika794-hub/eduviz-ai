@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduViz AI - Interactive AI Classroom with Gravity Demo and RAG-based Tutor">
+    <title>EduViz AI | AI Classroom</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/classroom.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Cyber Grid Background -->
+    <div class="cyber-grid-container">
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="classroom-header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>EDUVIZ<span class="text-gradient">AI</span></span>
+        </a>
+        <div class="header-topic">
+            <span class="topic-badge" id="classBadge">📚 Class 6-8</span>
+            <span class="topic-badge subject-badge" id="subjectBadge">⚛️ Physics</span>
+            <span class="topic-name">Understanding Gravity</span>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary" id="uploadNewBtn">
+                <span>📤</span> New PDF
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Classroom Layout -->
+    <main class="classroom-main">
+        <!-- Left Panel: Video/Animation Demo -->
+        <section class="demo-panel glass">
+            <div class="panel-header">
+                <h2 class="panel-title">
+                    <span>🎬</span> Gravity Explained
+                </h2>
+                <div class="panel-controls">
+                    <button class="control-btn active" id="demoTab">Demo</button>
+                    <button class="control-btn" id="labTab">🧪 Lab</button>
+                </div>
+            </div>
+
+            <!-- Gravity Demo Canvas -->
+            <div class="demo-content" id="demoContent">
+                <canvas id="gravityCanvas" width="600" height="400"></canvas>
+                <div class="demo-controls">
+                    <button class="btn btn-primary" id="startDemo">
+                        <span>▶</span> Start Demo
+                    </button>
+                    <button class="btn btn-secondary" id="resetDemo">
+                        <span>🔄</span> Reset
+                    </button>
+                </div>
+                <div class="demo-labels">
+                    <div class="planet-label earth-label">
+                        <span class="planet-icon">🌍</span>
+                        <span>Earth</span>
+                        <span class="gravity-value">g = 9.8 m/s²</span>
+                    </div>
+                    <div class="planet-label moon-label">
+                        <span class="planet-icon">🌙</span>
+                        <span>Moon</span>
+                        <span class="gravity-value">g = 1.6 m/s²</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lab (Hidden by default) -->
+            <div class="lab-content hidden" id="labContent">
+                <div class="lab-controls">
+                    <div class="slider-group">
+                        <label>Mass (kg)</label>
+                        <input type="range" id="massSlider" min="1" max="100" value="50">
+                        <span id="massValue">50 kg</span>
+                    </div>
+                    <div class="slider-group">
+                        <label>Height (m)</label>
+                        <input type="range" id="heightSlider" min="1" max="50" value="20">
+                        <span id="heightValue">20 m</span>
+                    </div>
+                </div>
+                <div class="lab-output glass-subtle">
+                    <h3>Calculations</h3>
+                    <p>Force = <span id="forceOutput">490 N</span></p>
+                    <p>Fall Time = <span id="timeOutput">2.02 s</span></p>
+                    <p>Impact Velocity = <span id="velocityOutput">19.8 m/s</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Chat Interface -->
+        <section class="chat-panel glass">
+            <div class="panel-header">
+                <h2 class="panel-title">
+                    <span>👨‍🏫</span> AI Tutor
+                </h2>
+                <div class="tutor-status">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome message -->
+                <div class="message tutor-message">
+                    <div class="message-avatar">
+                        <div class="ai-orb">
+                            <div class="orb-inner"></div>
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        <p>Namaste! 🙏 Main hoon aapka AI Tutor!</p>
+                        <p>Maine aapka <strong>Gravity.pdf</strong> padh liya hai. Koi bhi sawal poocho gravity ke baare
+                            mein!</p>
+                        <p class="hint">Try asking: "Why is there no gravity on moon?"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="suggested-questions">
+                    <button class="suggestion-chip" data-question="What is gravity?">What is gravity?</button>
+                    <button class="suggestion-chip" data-question="Why is there no gravity on moon?">Moon
+                        gravity?</button>
+                    <button class="suggestion-chip" data-question="Why do things fall?">Why things fall?</button>
+                </div>
+                <form class="chat-input-form" id="chatForm">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Ask me anything about gravity..."
+                        autocomplete="off">
+                    <button type="submit" class="send-btn">
+                        <span>➤</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay hidden" id="uploadModal">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h2>Upload Your PDF</h2>
+                <button class="modal-close" id="closeModal">✕</button>
+            </div>
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">📄</div>
+                <p class="upload-text">Drop your PDF here</p>
+                <p class="upload-hint">or click to browse</p>
+                <input type="file" id="pdfInput" accept=".pdf" hidden>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/gravity-demo.js"></script>
+    <script src="../js/chat.js"></script>
+    <script>
+        // Tab switching
+        const demoTab = document.getElementById('demoTab');
+        const labTab = document.getElementById('labTab');
+        const demoContent = document.getElementById('demoContent');
+        const labContent = document.getElementById('labContent');
+
+        demoTab.addEventListener('click', () => {
+            demoTab.classList.add('active');
+            labTab.classList.remove('active');
+            demoContent.classList.remove('hidden');
+            labContent.classList.add('hidden');
+        });
+
+        labTab.addEventListener('click', () => {
+            labTab.classList.add('active');
+            demoTab.classList.remove('active');
+            labContent.classList.remove('hidden');
+            demoContent.classList.add('hidden');
+        });
+
+        // Upload modal
+        const uploadModal = document.getElementById('uploadModal');
+        const uploadNewBtn = document.getElementById('uploadNewBtn');
+        const closeModal = document.getElementById('closeModal');
+        const uploadZone = document.getElementById('uploadZone');
+        const pdfInput = document.getElementById('pdfInput');
+
+        uploadNewBtn.addEventListener('click', () => {
+            uploadModal.classList.remove('hidden');
+        });
+
+        closeModal.addEventListener('click', () => {
+            uploadModal.classList.add('hidden');
+        });
+
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) {
+                uploadModal.classList.add('hidden');
+            }
+        });
+
+        uploadZone.addEventListener('click', () => {
+            pdfInput.click();
+        });
+
+        // Drag and drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type === 'application/pdf') {
+                handleFileUpload(file);
+            }
+        });
+
+        pdfInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+
+        function handleFileUpload(file) {
+            console.log('Uploaded:', file.name);
+            // Demo: just close modal and show success
+            uploadModal.classList.add('hidden');
+            addTutorMessage(`Great! I've processed <strong>${file.name}</strong>. Let me analyze the content... 📖`);
+            setTimeout(() => {
+                addTutorMessage(`Done! Your PDF has been analyzed. You can now ask me questions about its content! 🎯`);
+            }, 2000);
+        }
+
+        // Lab calculations
+        const massSlider = document.getElementById('massSlider');
+        const heightSlider = document.getElementById('heightSlider');
+        const massValue = document.getElementById('massValue');
+        const heightValue = document.getElementById('heightValue');
+        const forceOutput = document.getElementById('forceOutput');
+        const timeOutput = document.getElementById('timeOutput');
+        const velocityOutput = document.getElementById('velocityOutput');
+
+        function updateCalculations() {
+            const mass = parseFloat(massSlider.value);
+            const height = parseFloat(heightSlider.value);
+            const g = 9.8;
+
+            const force = (mass * g).toFixed(1);
+            const time = Math.sqrt(2 * height / g).toFixed(2);
+            const velocity = (g * time).toFixed(1);
+
+            massValue.textContent = `${mass} kg`;
+            heightValue.textContent = `${height} m`;
+            forceOutput.textContent = `${force} N`;
+            timeOutput.textContent = `${time} s`;
+            velocityOutput.textContent = `${velocity} m/s`;
+        }
+
+        massSlider.addEventListener('input', updateCalculations);
+        heightSlider.addEventListener('input', updateCalculations);
+
+        // Load selected class and subject from localStorage
+        const selectedClass = localStorage.getItem('eduviz_class') || '6-8';
+        const selectedSubject = localStorage.getItem('eduviz_subject') || 'physics';
+
+        // Update badges
+        const classBadge = document.getElementById('classBadge');
+        const subjectBadge = document.getElementById('subjectBadge');
+
+        classBadge.textContent = `📚 Class ${selectedClass}`;
+        subjectBadge.textContent = selectedSubject === 'maths' ? '📐 Maths' : '⚛️ Physics';
+    </script>
+</body>
+
+</html>

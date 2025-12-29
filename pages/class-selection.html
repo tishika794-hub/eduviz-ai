@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduViz AI - Select Your Class Level">
+    <title>EduViz AI | Select Class</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/selection.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Cyber Grid Background -->
+    <div class="cyber-grid-container">
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition">
+        <div class="warp-lines"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="selection-header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>EDUVIZ<span class="text-gradient">AI</span></span>
+        </a>
+        <div class="header-step">
+            <span class="step-indicator">Step 1 of 2</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="selection-main">
+        <div class="selection-container">
+            <h1 class="selection-title">
+                <span class="text-gradient">Choose Your Class</span>
+            </h1>
+            <p class="selection-subtitle">Select your grade level to personalize your learning experience</p>
+
+            <!-- Class Options - Holographic Orbs -->
+            <div class="orb-container">
+                <!-- Class 6-8 -->
+                <div class="orb-card" data-class="6-8">
+                    <div class="orb">
+                        <div class="orb-glow"></div>
+                        <div class="orb-content">
+                            <span class="orb-icon">📚</span>
+                            <span class="orb-range">6-8</span>
+                        </div>
+                    </div>
+                    <p class="orb-label">Class 6 to 8</p>
+                    <p class="orb-desc">Foundation Level</p>
+                </div>
+
+                <!-- Class 9-10 -->
+                <div class="orb-card" data-class="9-10">
+                    <div class="orb">
+                        <div class="orb-glow"></div>
+                        <div class="orb-content">
+                            <span class="orb-icon">🎯</span>
+                            <span class="orb-range">9-10</span>
+                        </div>
+                    </div>
+                    <p class="orb-label">Class 9 to 10</p>
+                    <p class="orb-desc">Board Preparation</p>
+                </div>
+
+                <!-- Class 11-12 -->
+                <div class="orb-card" data-class="11-12">
+                    <div class="orb">
+                        <div class="orb-glow"></div>
+                        <div class="orb-content">
+                            <span class="orb-icon">🚀</span>
+                            <span class="orb-range">11-12</span>
+                        </div>
+                    </div>
+                    <p class="orb-label">Class 11 & 12</p>
+                    <p class="orb-desc">Advanced Level</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="selection-nav">
+                <a href="../index.html" class="btn btn-secondary">
+                    <span>←</span> Back
+                </a>
+                <button class="btn btn-primary btn-next" id="nextBtn" disabled>
+                    Next <span>→</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Class Selection Logic
+        const orbCards = document.querySelectorAll('.orb-card');
+        const nextBtn = document.getElementById('nextBtn');
+        let selectedClass = null;
+
+        orbCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active from all
+                orbCards.forEach(c => c.classList.remove('active'));
+
+                // Add active to clicked
+                card.classList.add('active');
+                selectedClass = card.dataset.class;
+
+                // Enable next button
+                nextBtn.disabled = false;
+                nextBtn.classList.add('btn-pulse');
+            });
+        });
+
+        // Navigation
+        nextBtn.addEventListener('click', () => {
+            if (selectedClass) {
+                // Store selection
+                localStorage.setItem('eduviz_class', selectedClass);
+
+                // Animate transition
+                const transition = document.getElementById('pageTransition');
+                const warpLines = transition.querySelector('.warp-lines');
+
+                transition.classList.add('active');
+                warpLines.style.animation = 'warpSpeed 0.8s ease-out forwards';
+
+                setTimeout(() => {
+                    window.location.href = 'subject-selection.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

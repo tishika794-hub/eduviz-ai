@@ -1,0 +1,438 @@
+/* ============================================
+   EduViz AI - Selection Pages Styles
+   Class Selection & Subject Selection
+   ============================================ */
+
+/* === Header === */
+.selection-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-xl);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(5, 5, 16, 0.8);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 100;
+}
+
+.selection-header .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+}
+
+.selection-header .logo-icon {
+    font-size: 1.5rem;
+}
+
+.header-step {
+    display: flex;
+    align-items: center;
+}
+
+.step-indicator {
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(0, 242, 255, 0.1);
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    border-radius: var(--radius-full);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--color-cyan);
+    letter-spacing: 0.1em;
+}
+
+/* === Main Layout === */
+.selection-main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(70px + var(--space-xl)) var(--space-xl) var(--space-xl);
+}
+
+.selection-container {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+}
+
+.selection-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-md);
+}
+
+.selection-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: var(--space-3xl);
+}
+
+/* === Selected Class Badge === */
+.selected-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    background: rgba(189, 0, 255, 0.1);
+    border: 1px solid rgba(189, 0, 255, 0.3);
+    border-radius: var(--radius-full);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--color-purple);
+    margin-bottom: var(--space-2xl);
+}
+
+/* === Class Orb Cards === */
+.orb-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-3xl);
+    flex-wrap: wrap;
+}
+
+.orb-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.orb-card:hover .orb {
+    transform: scale(1.1);
+}
+
+.orb-card:hover .orb-glow {
+    opacity: 0.8;
+}
+
+.orb-card.active .orb {
+    transform: scale(1.15);
+    border-color: var(--color-cyan);
+    box-shadow:
+        0 0 30px rgba(0, 242, 255, 0.5),
+        0 0 60px rgba(0, 242, 255, 0.3),
+        inset 0 0 30px rgba(0, 242, 255, 0.2);
+}
+
+.orb-card.active .orb-glow {
+    opacity: 1;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.4) 0%, transparent 70%);
+}
+
+.orb-card.active .orb-label {
+    color: var(--color-cyan);
+}
+
+/* === The Orb === */
+.orb {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            rgba(255, 255, 255, 0.02) 100%);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all var(--transition-normal);
+    animation: orbFloat 4s ease-in-out infinite;
+}
+
+.orb:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.orb:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.orb:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes orbFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.orb-glow {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.2) 0%, transparent 70%);
+    opacity: 0.3;
+    transition: all var(--transition-normal);
+    pointer-events: none;
+}
+
+.orb-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    z-index: 1;
+}
+
+.orb-icon {
+    font-size: 2.5rem;
+}
+
+.orb-range {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.orb-label {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+    transition: color var(--transition-normal);
+}
+
+.orb-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* === Subject Cards === */
+.subject-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3xl);
+    margin-bottom: var(--space-3xl);
+    flex-wrap: wrap;
+}
+
+.subject-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-xl);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    min-width: 250px;
+}
+
+.subject-card:hover {
+    background: var(--glass-bg);
+}
+
+.subject-card.active {
+    background: var(--glass-bg-hover);
+    border: 1px solid var(--color-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.subject-card.active .subject-name {
+    color: var(--color-cyan);
+}
+
+/* === Subject Orb === */
+.subject-orb {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all var(--transition-normal);
+}
+
+.subject-orb.maths {
+    background: linear-gradient(135deg,
+            rgba(0, 242, 255, 0.2) 0%,
+            rgba(0, 136, 255, 0.1) 100%);
+    border: 2px solid rgba(0, 242, 255, 0.3);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+}
+
+.subject-orb.physics {
+    background: linear-gradient(135deg,
+            rgba(189, 0, 255, 0.2) 0%,
+            rgba(255, 0, 136, 0.1) 100%);
+    border: 2px solid rgba(189, 0, 255, 0.3);
+    box-shadow: 0 0 30px rgba(189, 0, 255, 0.2);
+}
+
+.subject-card:hover .subject-orb {
+    transform: scale(1.1);
+}
+
+.subject-card.active .subject-orb.maths {
+    box-shadow:
+        0 0 40px rgba(0, 242, 255, 0.4),
+        0 0 80px rgba(0, 242, 255, 0.2);
+}
+
+.subject-card.active .subject-orb.physics {
+    box-shadow:
+        0 0 40px rgba(189, 0, 255, 0.4),
+        0 0 80px rgba(189, 0, 255, 0.2);
+}
+
+.subject-icon {
+    font-size: 3rem;
+    z-index: 1;
+}
+
+/* Floating particles around subject orb */
+.subject-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.subject-particles span {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.4);
+    animation: particleFloat 3s ease-in-out infinite;
+}
+
+.subject-particles span:nth-child(1) {
+    top: -10px;
+    left: 50%;
+    animation-delay: 0s;
+}
+
+.subject-particles span:nth-child(2) {
+    top: 50%;
+    right: -15px;
+    animation-delay: 0.5s;
+}
+
+.subject-particles span:nth-child(3) {
+    bottom: -10px;
+    left: 50%;
+    animation-delay: 1s;
+}
+
+.subject-particles span:nth-child(4) {
+    top: 50%;
+    left: -15px;
+    animation-delay: 1.5s;
+}
+
+@keyframes particleFloat {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.2);
+    }
+}
+
+.subject-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+    transition: color var(--transition-normal);
+}
+
+.subject-topics {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* === Navigation === */
+.selection-nav {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+}
+
+.btn-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-next:disabled:hover {
+    transform: none;
+    box-shadow: var(--glow-cyan);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+    .orb-container {
+        gap: var(--space-xl);
+    }
+
+    .orb {
+        width: 120px;
+        height: 120px;
+    }
+
+    .orb-icon {
+        font-size: 2rem;
+    }
+
+    .orb-range {
+        font-size: 1.25rem;
+    }
+
+    .subject-container {
+        gap: var(--space-xl);
+    }
+
+    .subject-card {
+        min-width: 200px;
+    }
+
+    .subject-orb {
+        width: 100px;
+        height: 100px;
+    }
+
+    .subject-icon {
+        font-size: 2rem;
+    }
+
+    .selection-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+}

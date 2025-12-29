@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduViz AI - Select Your Subject">
+    <title>EduViz AI | Select Subject</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/selection.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Cyber Grid Background -->
+    <div class="cyber-grid-container">
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition">
+        <div class="warp-lines"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="selection-header">
+        <a href="../index.html" class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>EDUVIZ<span class="text-gradient">AI</span></span>
+        </a>
+        <div class="header-step">
+            <span class="step-indicator">Step 2 of 2</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="selection-main">
+        <div class="selection-container">
+            <h1 class="selection-title">
+                <span class="text-gradient">Choose Your Subject</span>
+            </h1>
+            <p class="selection-subtitle">Select a subject to explore with AI-powered learning</p>
+
+            <!-- Selected Class Badge -->
+            <div class="selected-badge" id="classBadge">
+                <span>📚</span> Class: <span id="classDisplay">6-8</span>
+            </div>
+
+            <!-- Subject Options - Constellation Style -->
+            <div class="subject-container">
+                <!-- Mathematics -->
+                <div class="subject-card" data-subject="maths">
+                    <div class="subject-orb maths">
+                        <div class="subject-icon">📐</div>
+                        <div class="subject-particles">
+                            <span>∫</span>
+                            <span>π</span>
+                            <span>∑</span>
+                            <span>√</span>
+                        </div>
+                    </div>
+                    <h3 class="subject-name">Mathematics</h3>
+                    <p class="subject-topics">Algebra • Geometry • Calculus • Statistics</p>
+                </div>
+
+                <!-- Physics -->
+                <div class="subject-card" data-subject="physics">
+                    <div class="subject-orb physics">
+                        <div class="subject-icon">⚛️</div>
+                        <div class="subject-particles">
+                            <span>F</span>
+                            <span>E</span>
+                            <span>v</span>
+                            <span>λ</span>
+                        </div>
+                    </div>
+                    <h3 class="subject-name">Physics</h3>
+                    <p class="subject-topics">Mechanics • Electricity • Optics • Waves</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="selection-nav">
+                <a href="class-selection.html" class="btn btn-secondary">
+                    <span>←</span> Back
+                </a>
+                <button class="btn btn-primary btn-next" id="startBtn" disabled>
+                    Start Learning <span>🚀</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Load selected class
+        const selectedClass = localStorage.getItem('eduviz_class') || '6-8';
+        document.getElementById('classDisplay').textContent = selectedClass;
+
+        // Subject Selection Logic
+        const subjectCards = document.querySelectorAll('.subject-card');
+        const startBtn = document.getElementById('startBtn');
+        let selectedSubject = null;
+
+        subjectCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active from all
+                subjectCards.forEach(c => c.classList.remove('active'));
+
+                // Add active to clicked
+                card.classList.add('active');
+                selectedSubject = card.dataset.subject;
+
+                // Enable start button
+                startBtn.disabled = false;
+                startBtn.classList.add('btn-pulse');
+            });
+        });
+
+        // Start Learning Navigation
+        startBtn.addEventListener('click', () => {
+            if (selectedSubject) {
+                // Store selection
+                localStorage.setItem('eduviz_subject', selectedSubject);
+
+                // Animate transition
+                const transition = document.getElementById('pageTransition');
+                const warpLines = transition.querySelector('.warp-lines');
+
+                transition.classList.add('active');
+                warpLines.style.animation = 'warpSpeed 0.8s ease-out forwards';
+
+                setTimeout(() => {
+                    window.location.href = 'classroom.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

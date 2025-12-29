@@ -1,0 +1,40 @@
+# EduViz AI - Backend Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# AI/ML - LangChain
+langchain==0.1.0
+langchain-openai==0.0.2
+langchain-community==0.0.10
+
+# Vector Database
+chromadb==0.4.22
+
+# PDF Processing
+pymupdf==1.23.8  # Also known as 'fitz'
+
+# Text-to-Speech (for video generation)
+gTTS==2.5.0
+# elevenlabs==0.2.27  # Premium TTS option
+
+# Video Generation
+moviepy==1.0.3
+Pillow==10.2.0
+numpy==1.26.3
+
+# Embeddings
+openai==1.10.0
+# google-generativeai==0.3.2  # For Gemini API
+
+# Utilities
+python-dotenv==1.0.0
+pydantic==2.5.3
+httpx==0.26.0
+
+# Development
+pytest==7.4.4
+black==24.1.0

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Concept-Craft AI - Turning Static Text into Interactive Reality. An AI-powered educational platform that transforms your textbooks into immersive learning experiences.">
+    <meta name="keywords" content="AI, Education, Interactive Learning, Concept-Craft, Animation, 3Blue1Brown">
+    <title>EduViz AI | Transform PDFs into Interactive Learning</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/landing.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+
+<body>
+    <!-- Animated Cyber Grid Background -->
+    <div class="cyber-grid-container">
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition">
+        <div class="warp-lines"></div>
+    </div>
+
+    <!-- Header (Floating Glass Strip) -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>EDUVIZ<span class="text-gradient">AI</span></span>
+        </a>
+        <div class="header-actions">
+            <button class="btn btn-login">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Floating Math Symbols -->
+            <div class="floating-symbols" aria-hidden="true">
+                <span class="math-symbol">∫</span>
+                <span class="math-symbol">π</span>
+                <span class="math-symbol">Σ</span>
+                <span class="math-symbol">∞</span>
+                <span class="math-symbol">Δ</span>
+                <span class="math-symbol">√</span>
+            </div>
+
+            <div class="hero-content">
+                <p class="hero-subtitle">AI-Powered Education</p>
+                <h1 class="hero-title">
+                    <span class="gradient-text">Turning Static Text</span>
+                    <br>
+                    into Interactive Reality
+                </h1>
+                <p class="hero-description">
+                    Experience learning like never before. Upload your textbooks, and watch them transform into
+                    immersive, animated explanations with an AI tutor by your side.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-pulse" id="initializeBtn">
+                        Initialize System
+                        <span>🚀</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="section-header">
+                <h2 class="section-title text-gradient">How It Works</h2>
+                <p class="section-subtitle">Three powerful features that transform your learning experience</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1: PDF to Concept -->
+                <article class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3 class="feature-title">PDF to Concept</h3>
+                    <p class="feature-description">
+                        Upload any textbook or PDF. Our AI extracts key concepts and transforms them into structured
+                        learning modules.
+                    </p>
+                    <div class="feature-preview">
+                        <span class="feature-preview-text">[ PDF → AI → Modules ]</span>
+                    </div>
+                </article>
+
+                <!-- Feature 2: Live Animations -->
+                <article class="feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <h3 class="feature-title">3B1B-Style Animations</h3>
+                    <p class="feature-description">
+                        Watch concepts come alive with beautiful Manim-generated animations, synchronized with AI
+                        narration.
+                    </p>
+                    <div class="feature-preview">
+                        <span class="feature-preview-text">[ Graph ⟷ Animation ]</span>
+                    </div>
+                </article>
+
+                <!-- Feature 3: Interactive Lab -->
+                <article class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3 class="feature-title">Interactive Lab</h3>
+                    <p class="feature-description">
+                        Don't just watch—experiment! Adjust variables, see real-time changes, and build intuition
+                        through play.
+                    </p>
+                    <div class="feature-preview">
+                        <span class="feature-preview-text">[ Sliders → Live Graph ]</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to Start?</h2>
+                    <p class="cta-description">
+                        Begin your journey from passive reading to active understanding.
+                    </p>
+                    <button class="btn btn-primary" id="getStartedBtn">
+                        Get Started
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">© 2024 Concept-Craft AI. Built for the Future of Learning.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+    <script>
+        // Page Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize button click handlers
+            const initBtn = document.getElementById('initializeBtn');
+            const getStartedBtn = document.getElementById('getStartedBtn');
+
+            const navigateToClassSelection = () => {
+                // Trigger warp transition
+                const transition = document.getElementById('pageTransition');
+                const warpLines = transition.querySelector('.warp-lines');
+
+                transition.classList.add('active');
+                warpLines.style.animation = 'warpSpeed 0.8s ease-out forwards';
+
+                // Navigate after animation
+                setTimeout(() => {
+                    window.location.href = 'pages/class-selection.html';
+                }, 600);
+            };
+
+            initBtn.addEventListener('click', navigateToClassSelection);
+            getStartedBtn.addEventListener('click', navigateToClassSelection);
+
+            // Add scroll-based animations for feature cards
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.style.transitionDelay = `${index * 0.1}s`;
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.feature-card').forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+
+</html>
